@@ -221,7 +221,8 @@ function isIgnoredReference(reference) {
     reference.startsWith("tel:") ||
     reference.startsWith("#") ||
     reference.startsWith("data:") ||
-    reference.startsWith("javascript:")
+    reference.startsWith("javascript:") ||
+    reference.startsWith("vbscript:")
   );
 }
 
