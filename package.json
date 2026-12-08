@@ -12,7 +12,7 @@
   },
   "devDependencies": {
     "sirv-cli": "^3.0.1",
-    "terser": "^5.46.1",
+    "terser": "^5.51.3",
     "yaml": "^2.8.1"
   }
 }
