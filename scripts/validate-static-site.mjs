@@ -381,6 +381,7 @@ async function validateRobotsAndSitemap(htmlFiles) {
   const sitemapPath = path.join(srcDir, "sitemap.xml");
   const robots = await readFile(robotsPath, "utf8");
   const sitemap = await readFile(sitemapPath, "utf8");
+  const canonicalSiteUrl = new URL(siteHost);
 
   if (!robots.includes("Sitemap: https://zenova.sk/sitemap.xml")) {
     errors.push("src/robots.txt: missing sitemap declaration for https://zenova.sk/sitemap.xml");
@@ -402,7 +403,15 @@ async function validateRobotsAndSitemap(htmlFiles) {
   }
 
   for (const loc of sitemapLocs) {
-    if (!loc.startsWith(siteHost)) {
+    let parsedLoc;
+    try {
+      parsedLoc = new URL(loc);
+    } catch {
+      errors.push(`src/sitemap.xml: invalid URL in <loc> ${loc}`);
+      continue;
+    }
+
+    if (parsedLoc.protocol !== canonicalSiteUrl.protocol || parsedLoc.host !== canonicalSiteUrl.host) {
       errors.push(`src/sitemap.xml: unexpected non-canonical host in ${loc}`);
     }
   }
